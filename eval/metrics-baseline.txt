@@ -1,0 +1,1 @@
+2026-11-24 15:31  {"answers": 63, "refusals": 4, "refusalRate": 0.063, "retrievalP95Ms": 771, "firstTokenP95Ms": 6861, "planP95Ms": 584, "hydeP95Ms": 1973, "quoteP95Ms": 2417, "llmErrors": 5, "quoteEmpty": 5}

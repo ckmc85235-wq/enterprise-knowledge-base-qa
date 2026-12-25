@@ -1,0 +1,23 @@
+知识库：技术文档库
+运行时间：2026-10-18 13:20:25
+样本数：40
+向量检索：已启用
+说明：自动用分块中的关键词作为命中标准（非人工标注）。在 eval/qa_set.json 添加标注题可升级为真实评测。latencyMs 为该组样本顺序执行的总耗时（非单题均值），所有组使用同一批样本。配置 SILICONFLOW_API_KEY 后 KNN/重排才有区分度。
+
+组别	方案	命中率%	耗时ms	备注
+分块大小	chunk_300	12.5	153	in-memory BM25
+分块大小	chunk_500	15.0	83	in-memory BM25
+分块大小	chunk_800	17.5	69	in-memory BM25
+overlap	overlap_0	15.0	55	in-memory BM25
+overlap	overlap_40	15.0	53	in-memory BM25
+overlap	overlap_80	15.0	66	in-memory BM25
+检索策略	BM25	15.0	241	
+检索策略	KNN+BM25 RRF	17.5	399	向量召回 5/40 题
+top_k	top_3	12.5	328	
+top_k	top_5	17.5	285	
+top_k	top_10	17.5	293	
+重排	rerank_off	17.5	270	
+重排	rerank_on	17.5	9228	rerank 已生效
+
+结论：最优命中率组：chunk_800（17.5%）
+结论：耗时最优组：overlap_40（53ms）

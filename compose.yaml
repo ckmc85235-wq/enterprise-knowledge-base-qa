@@ -1,0 +1,82 @@
+# ============================================================
+#  一键部署：docker compose up -d --build
+#  必填：KB_MASTER_KEY（任意 32+ 位随机串，可用 openssl rand -base64 48 生成）
+#  必填：KB_JWT_SECRET（32+ 位随机串，缺失将直接启动失败）
+#  可选：DEEPSEEK_API_KEY / SILICONFLOW_API_KEY（不配则退化为 BM25 检索 + 摘要回答）
+#  首次启动：Flyway 自动建表，无需手工导入 SQL
+#  访问：http://localhost:8081（管理员账号见初始化脚本注释）
+# ============================================================
+name: knowledge-assistant
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: knowledge_assistant
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/knowledge_assistant?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      SPRING_DATA_REDIS_HOST: redis
+      REDIS_PASSWORD: ""
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+      KB_MASTER_KEY: ${KB_MASTER_KEY:?请在 .env 或环境变量中设置 KB_MASTER_KEY（32 位以上随机串）}
+      KB_JWT_SECRET: ${KB_JWT_SECRET:?必须在 .env 中设置}
+      SILICONFLOW_API_KEY: ${SILICONFLOW_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      KB_ALLOW_USER_CREATE: ${KB_ALLOW_USER_CREATE:-true}
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=75.0
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8081:80"
+
+volumes:
+  mysql-data:
+  minio-data:

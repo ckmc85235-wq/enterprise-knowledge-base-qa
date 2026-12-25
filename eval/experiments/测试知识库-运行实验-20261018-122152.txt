@@ -1,0 +1,20 @@
+知识库：测试知识库
+运行时间：2026-10-18 12:21:52
+样本数：6
+向量检索：已启用
+说明：使用 eval/qa_set.json 人工标注样本，命中标准为标注关键词，共 6 题。latencyMs 为该组样本顺序执行的总耗时（非单题均值），所有组使用同一批样本。
+
+组别	方案	命中率%	耗时ms	备注
+分块大小	chunk_300	100.0	297	in-memory BM25
+分块大小	chunk_500	100.0	18	in-memory BM25
+分块大小	chunk_800	100.0	18	in-memory BM25
+overlap	overlap_0	100.0	13	in-memory BM25
+overlap	overlap_40	100.0	12	in-memory BM25
+overlap	overlap_80	100.0	12	in-memory BM25
+检索策略	BM25	100.0	56	
+检索策略	KNN+BM25 RRF	100.0	53	向量召回 6/6 题
+top_k	top_3	100.0	38	
+top_k	top_5	100.0	35	
+top_k	top_10	100.0	31	
+重排	rerank_off	100.0	27	
+重排	rerank_on	100.0	874	rerank 已生效

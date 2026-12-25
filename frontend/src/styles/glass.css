@@ -1,0 +1,138 @@
+/* ═══════════════════════════════════════════════════
+   Liquid Glass 设计系统（Apple 风 · Vue/CSS 版）
+   等价于 Tailwind 的 glass() 工具：
+     bg-white/10           → rgba(255,255,255,.10)
+     dark:bg-black/10      → .glass-dark
+     backdrop-blur-2xl     → blur(40px) + saturate(160%)
+     border-white/20       → rgba(255,255,255,.20)
+     shadow-lg             → 双层柔影 + 内侧高光
+   用法：任意元素加 .glass；深色底用 .glass-dark；
+        弹层（select/dropdown/tooltip/dialog）已全局玻璃化。
+   ═══════════════════════════════════════════════════ */
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(40px) saturate(160%);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 8px 32px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.glass-dark {
+  background: rgba(10, 16, 32, 0.55);
+  backdrop-filter: blur(40px) saturate(160%);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+html.dark .orb {
+  display: none;
+}
+
+/* ═══ 浮动彩色 orbs（CSS radial-gradient，玻璃透出动态色彩） ═══ */
+.orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.orb-blue {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+  top: -8%;
+  left: -6%;
+  animation: orb-drift 22s ease-in-out infinite alternate;
+}
+.orb-purple {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, #6c3ff5 0%, transparent 70%);
+  bottom: -12%;
+  left: 30%;
+  animation: orb-drift 26s ease-in-out infinite alternate-reverse;
+}
+.orb-orange {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #ff9b6b 0%, transparent 70%);
+  top: 20%;
+  right: -6%;
+  animation: orb-drift 19s ease-in-out infinite alternate;
+  animation-delay: -6s;
+}
+.orb-yellow {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, #e8d754 0%, transparent 70%);
+  bottom: 8%;
+  right: 24%;
+  animation: orb-drift 24s ease-in-out infinite alternate-reverse;
+  animation-delay: -11s;
+}
+@keyframes orb-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, -40px) scale(1.12);
+  }
+  100% {
+    transform: translate(-40px, 50px) scale(0.95);
+  }
+}
+
+/* ═══ Element Plus 弹层玻璃化（dropdown / tooltip / select / dialog） ═══ */
+.el-select__popper.el-popper,
+.el-dropdown__popper.el-popper,
+.el-tooltip__popper.el-popper {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(28px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(20, 39, 92, 0.12) !important;
+}
+.el-select__popper .el-popper__arrow::before,
+.el-dropdown__popper .el-popper__arrow::before,
+.el-tooltip__popper .el-popper__arrow::before {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  backdrop-filter: blur(28px);
+}
+
+/* el-dialog 玻璃化（配合透明遮罩使用） */
+.glass-dialog {
+  background: rgba(255, 255, 255, 0.62) !important;
+  backdrop-filter: blur(32px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 16px !important;
+}
+
+html.dark .el-select__popper.el-popper,
+html.dark .el-dropdown__popper.el-popper,
+html.dark .el-tooltip__popper.el-popper {
+  background: var(--kb-panel) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--kb-line) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
+}
+html.dark .el-select__popper .el-popper__arrow::before,
+html.dark .el-dropdown__popper .el-popper__arrow::before,
+html.dark .el-tooltip__popper .el-popper__arrow::before {
+  background: var(--kb-panel) !important;
+  border-color: var(--kb-line) !important;
+  backdrop-filter: none !important;
+}

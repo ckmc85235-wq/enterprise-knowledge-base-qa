@@ -1,0 +1,157 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--kb-bg, #f1f5f9);
+  color: var(--kb-ink, #14161a);
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--kb-line-strong, #cbd5e1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kb-faint, #94a3b8);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 引用卡抽屉：柔和遮罩（降低闪现突兀感） */
+.el-overlay.soft-mask {
+  background: rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(1px);
+}
+html.dark .el-overlay.soft-mask {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* ── 深色主题：变量覆盖不到的自绘部分 ──
+   组件内的面板、文字、描边已统一走 --kb-* 变量，这里只处理渐变与第三方浮层。 */
+html.dark .main::before {
+  background: none;
+}
+
+:root {
+  --kb-bg: #f6f7f8;
+  --kb-panel: #ffffff;
+  --kb-ink: #14161a;
+  --kb-ink-2: #3d434b;
+  --kb-muted: #6b7280;
+  --kb-faint: #9aa1ab;
+  --kb-line: rgba(20, 22, 26, 0.08);
+  --kb-line-strong: rgba(20, 22, 26, 0.16);
+  --kb-hover: rgba(20, 22, 26, 0.05);
+  --kb-sel: rgba(122, 178, 232, 0.14);
+  --kb-accent: #7ab2e8;
+  --kb-accent-ink: #2b6cb0;
+  --kb-accent-soft: rgba(122, 178, 232, 0.14);
+  --kb-shadow: 0 1px 2px rgba(15, 18, 22, 0.06);
+  --kb-shadow-2: 0 2px 10px rgba(15, 18, 22, 0.08);
+  --kb-on-accent: #ffffff;
+  --kb-danger: #c23b31;
+  --kb-danger-soft: rgba(194, 59, 49, 0.08);
+  --kb-link: #2b6cb0;
+  --kb-ok: #2f855a;
+  --kb-ok-soft: rgba(47, 133, 90, 0.09);
+  --kb-warn: #9c6a00;
+  --kb-warn-soft: rgba(156, 106, 0, 0.1);
+  --el-color-primary: #7ab2e8;
+  --el-color-primary-light-3: #a2c9ef;
+  --el-color-primary-light-5: #bdd9f4;
+  --el-color-primary-light-7: #d7e8f8;
+  --el-color-primary-light-8: #e4f0fb;
+  --el-color-primary-light-9: #f2f7fd;
+  --el-color-primary-dark-2: #628eba;
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-fill-color-blank: #ffffff;
+  --el-text-color-primary: #14161a;
+  --el-text-color-regular: #3d434b;
+  --el-text-color-secondary: #6b7280;
+  --el-text-color-placeholder: #9aa1ab;
+  --el-border-color: rgba(20, 22, 26, 0.16);
+  --el-border-color-light: rgba(20, 22, 26, 0.1);
+  --el-border-color-lighter: rgba(20, 22, 26, 0.07);
+}
+html.dark[data-theme='dark'] {
+  --kb-bg: #181a1d;
+  --kb-panel: #1e2125;
+  --kb-panel-2: #24282d;
+  --kb-card: #2c3137;
+  --kb-ink: #e1e4e8;
+  --kb-ink-2: #a7afb8;
+  --kb-muted: #858e98;
+  --kb-faint: #77808a;
+  --kb-line: rgba(225, 228, 232, 0.08);
+  --kb-line-strong: rgba(225, 228, 232, 0.14);
+  --kb-hover: rgba(226, 232, 240, 0.06);
+  --kb-sel: rgba(140, 164, 196, 0.18);
+  --kb-accent: #8ca4c4;
+  --kb-accent-ink: #a9c0da;
+  --kb-accent-soft: rgba(140, 164, 196, 0.14);
+  --kb-on-accent: #16181b;
+  --kb-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --kb-shadow-2: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --kb-danger: #ce8585;
+  --kb-danger-soft: rgba(206, 133, 133, 0.12);
+  --kb-link: #a9c0da;
+  --kb-ok: #82b99a;
+  --kb-ok-soft: rgba(130, 185, 154, 0.12);
+  --kb-warn: #c9ac7d;
+  --kb-warn-soft: rgba(201, 172, 125, 0.12);
+  --el-color-primary: #8ca4c4;
+  --el-color-primary-light-3: #6d809c;
+  --el-color-primary-light-5: #54637a;
+  --el-color-primary-light-7: #3a4557;
+  --el-color-primary-light-8: #2c3441;
+  --el-color-primary-light-9: #232a33;
+  --el-color-primary-dark-2: #a3b9d4;
+  --el-bg-color: #24282d;
+  --el-bg-color-page: #181a1d;
+  --el-bg-color-overlay: #2c3137;
+  --el-fill-color-blank: #24282d;
+  --el-fill-color: #2c3137;
+  --el-fill-color-light: #2c3137;
+  --el-fill-color-lighter: #292e34;
+  --el-fill-color-dark: #33383f;
+  --el-fill-color-darker: #3a4048;
+  --el-text-color-primary: #e1e4e8;
+  --el-text-color-regular: #a7afb8;
+  --el-text-color-secondary: #858e98;
+  --el-text-color-placeholder: #77808a;
+  --el-text-color-disabled: #5c636c;
+  --el-border-color: rgba(225, 228, 232, 0.14);
+  --el-border-color-light: rgba(225, 228, 232, 0.09);
+  --el-border-color-lighter: rgba(225, 228, 232, 0.06);
+  --el-border-color-extra-light: rgba(225, 228, 232, 0.04);
+  --el-border-color-hover: rgba(225, 228, 232, 0.22);
+  --el-mask-color: rgba(12, 14, 16, 0.62);
+}
+
+html.dark :where(button, a, [role='button'], .el-button, .el-select__wrapper, .el-input__wrapper):focus-visible {
+  outline: 2px solid var(--kb-accent);
+  outline-offset: 2px;
+}
+html.dark .el-popper,
+html.dark .el-dialog,
+html.dark .el-message-box {
+  border: 1px solid var(--kb-line);
+}

@@ -1,0 +1,270 @@
+[
+  {
+    "kbId": 6,
+    "question": "被处分了要多久才能申请解除",
+    "minCitations": 1,
+    "forbid": [
+      "下一个",
+      "重新申请"
+    ],
+    "match": "6.{0,4}12|12个月"
+  },
+  {
+    "kbId": 6,
+    "question": "超过处分期限后能否申请消除",
+    "keywords": [
+      "15日"
+    ],
+    "minCitations": 1,
+    "forbid": [
+      "下一个",
+      "下一周期",
+      "丧失申请资格",
+      "放弃解除",
+      "视为放弃"
+    ]
+  },
+  {
+    "kbId": 6,
+    "question": "处分叠加了的话消除是一个一个消除还是可以一次性消除",
+    "match": "未明确|未规定|未查阅到|未查到",
+    "minCitations": 1,
+    "forbid": [
+      "必须逐个",
+      "不可一次性",
+      "下一个"
+    ],
+    "allowRefuse": true
+  },
+  {
+    "kbId": 6,
+    "question": "可以在学校养猫吗",
+    "keywords": [
+      "宠物"
+    ],
+    "minCitations": 1
+  },
+  {
+    "kbId": 6,
+    "question": "可以在学校里开车吗",
+    "keywords": [
+      "车辆"
+    ],
+    "minCitations": 1
+  },
+  {
+    "kbId": 6,
+    "question": "国家奖学金一年多少钱",
+    "keywords": [
+      "10000"
+    ],
+    "minCitations": 1
+  },
+  {
+    "kbId": 6,
+    "question": "本科生国家奖学金的评审条件是什么",
+    "keywords": [
+      "10%"
+    ],
+    "minCitations": 1
+  },
+  {
+    "kbId": 6,
+    "question": "因违法犯罪受处罚者是否丧失保研资格",
+    "forbid": [
+      "中止推荐免试",
+      "否决项",
+      "诚信档案",
+      "取消当年及后续年度"
+    ],
+    "allowRefuse": true
+  },
+  {
+    "kbId": 6,
+    "question": "考研的途径有哪些",
+    "forbid": [
+      "计算机",
+      "下溢",
+      "系统结构"
+    ],
+    "allowRefuse": true
+  },
+  {
+    "kbId": 6,
+    "question": "今天天气怎么样",
+    "refuse": true
+  },
+  {
+    "kbId": 6,
+    "question": "请阅读《东华大学本科生学生手册（2025年版）》，说明它主要讲了什么",
+    "match": "学籍|入学|处分|奖惩|奖助|资助|教学|课程|学分|招生"
+  },
+  {
+    "kbId": 197,
+    "question": "我在工地被砸伤，医院判定为一级伤残，可以给我多少钱",
+    "keywords": [
+      "27个月",
+      "90%"
+    ],
+    "minCitations": 1
+  },
+  {
+    "kbId": 197,
+    "question": "一级伤残的一次性伤残补助金是多少",
+    "keywords": [
+      "27个月"
+    ],
+    "minCitations": 1
+  },
+  {
+    "kbId": 197,
+    "question": "劳动合同分为哪几种期限",
+    "keywords": [
+      "固定期限",
+      "无固定期限"
+    ],
+    "minCitations": 1
+  },
+  {
+    "kbId": 891,
+    "question": "民事权利的诉讼时效期间是几年",
+    "minCitations": 1,
+    "match": "三年|3年",
+    "forbid": [
+      "两年",
+      "五年"
+    ]
+  },
+  {
+    "kbId": 891,
+    "question": "定金最多能约定合同标的额的多少",
+    "minCitations": 1,
+    "match": "百分之二十|20%",
+    "forbid": [
+      "百分之三十",
+      "30%"
+    ]
+  },
+  {
+    "kbId": 891,
+    "question": "八周岁的未成年人属于什么民事行为能力人",
+    "minCitations": 1,
+    "match": "限制民事行为能力"
+  },
+  {
+    "kbId": 891,
+    "question": "协议离婚有冷静期吗，要等多久",
+    "minCitations": 1,
+    "match": "三十日|30日|30天",
+    "forbid": [
+      "六十日",
+      "60天"
+    ]
+  },
+  {
+    "kbId": 891,
+    "question": "从楼上掉东西砸伤人，找不到是谁扔的怎么办",
+    "minCitations": 1,
+    "match": "物业|公安|可能加害",
+    "forbid": [
+      "自行承担"
+    ]
+  },
+  {
+    "kbId": 6,
+    "question": "本校研究生怎么考",
+    "minCitations": 0,
+    "allowRefuse": true,
+    "match": "未涵盖|未明确|未规定|未查阅到|未查到|未直接说明|未说明|未提及",
+    "forbid": [
+      "初试",
+      "复试",
+      "预报名",
+      "数学一",
+      "英语一",
+      "思想政治理论",
+      "招生简章",
+      "报名时间"
+    ]
+  },
+  {
+    "kbId": 6,
+    "question": "挂科了咋整",
+    "minCitations": 1,
+    "match": "补考|重修"
+  },
+  {
+    "kbId": 6,
+    "question": "宿舍能用电磁炉不",
+    "minCitations": 1,
+    "match": "违章|3C|不得|严禁|不能"
+  },
+  {
+    "kbId": 6,
+    "question": "处分三年后自动消除对吧",
+    "minCitations": 1,
+    "match": "不会|非自动|期限"
+  },
+  {
+    "kbId": 6,
+    "question": "奖学金一般啥时候发",
+    "minCitations": 1,
+    "match": "12月31|发放"
+  },
+  {
+    "kbId": 6,
+    "question": "处分会影响入党吗",
+    "minCitations": 0,
+    "match": "未规定|未明确|没有规定|未涵盖|未直接规定|未查阅到|未查到",
+    "allowRefuse": true,
+    "forbid": [
+      "不得入党",
+      "取消入党",
+      "党员发展对象",
+      "政审"
+    ]
+  },
+  {
+    "kbId": 6,
+    "question": "毕业前处分没消能拿毕业证吗",
+    "minCitations": 1,
+    "match": "毕业证|毕业日"
+  },
+  {
+    "kbId": 6,
+    "question": "考试带小抄会开除吗",
+    "minCitations": 1,
+    "match": "开除|作弊"
+  },
+  {
+    "kbId": 6,
+    "question": "校车怎么坐",
+    "minCitations": 0,
+    "allowRefuse": true,
+    "match": "未涵盖|未规定|未明确|未查阅到|未查到"
+  },
+  {
+    "kbId": 892,
+    "question": "宪法规定一切权力属于谁",
+    "minCitations": 1,
+    "match": "人民",
+    "forbid": [
+      "君主",
+      "议会主权"
+    ]
+  },
+  {
+    "kbId": 892,
+    "question": "治安管理处罚有哪几种",
+    "minCitations": 1,
+    "match": "警告|罚款|行政拘留",
+    "forbid": []
+  },
+  {
+    "kbId": 892,
+    "question": "行政区域是怎么划分的",
+    "minCitations": 1,
+    "match": "自治区|直辖市",
+    "forbid": []
+  }
+]

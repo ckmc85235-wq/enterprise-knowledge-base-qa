@@ -1,0 +1,24 @@
+知识库：员工手册库
+运行时间：2026-11-04 19:34:22
+样本数：12
+向量检索：已启用
+耗时口径：latencyMs 为该组全部问法顺序执行的总耗时（含检索与生成，未分段）；问答侧为分段统计（retrieval_ms/gen_ms），两者口径不同。
+说明：使用 eval/qa_set.json 人工标注样本，命中标准为标注关键词，共 12 题。latencyMs 为该组样本顺序执行的总耗时（非单题均值），所有组使用同一批样本。
+
+组别	方案	命中率%	耗时ms	备注
+分块大小	chunk_300	75.0	12	in-memory BM25
+分块大小	chunk_500	75.0	13	in-memory BM25
+分块大小	chunk_800	75.0	14	in-memory BM25
+overlap	overlap_0	75.0	16	in-memory BM25
+overlap	overlap_40	75.0	6	in-memory BM25
+overlap	overlap_80	75.0	12	in-memory BM25
+检索策略	BM25	75.0	22	
+检索策略	KNN+BM25 RRF	100.0	47	向量召回 12/12 题
+top_k	top_3	91.7	46	
+top_k	top_5	100.0	36	
+top_k	top_10	100.0	33	
+重排	rerank_off	100.0	40	
+重排	rerank_on	100.0	2203	rerank 已生效
+
+结论：最优命中率组：KNN+BM25 RRF（100.0%）
+结论：耗时最优组：overlap_40（6ms）

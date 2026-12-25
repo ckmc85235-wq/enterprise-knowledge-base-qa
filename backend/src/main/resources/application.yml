@@ -1,0 +1,172 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: knowledge-assistant
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  config:
+    import: optional:file:./kb-local.yml,optional:file:./config/kb-local.yml
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/knowledge_assistant?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 30
+      idle-timeout: 60000
+      connection-timeout: 5000
+      max-lifetime: 540000
+      keepalive-time: 120000
+      leak-detection-threshold: 20000
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    encoding: UTF-8
+    out-of-order: false
+
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      # 必须由 REDIS_PASSWORD 提供，不再保留默认值（历史默认值已泄露，需轮换）。
+      # 本机运行时确保 scripts/run-backend.bat 或 IDE 环境变量里已设置该值。
+      password: ${REDIS_PASSWORD}
+      database: 0
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 0
+
+  servlet:
+    multipart:
+      # 与 FileStorageService.MAX_SIZE(20MB) 对齐并留 5MB 余量：
+      # 过大（原 100MB）会让超限文件先被完整读入内存/磁盘再被业务拒绝，浪费资源
+      max-file-size: 25MB
+      max-request-size: 30MB
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+  mvc:
+    async:
+      request-timeout: 180000
+
+  main:
+    web-application-type: servlet
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.kb.module.**.entity
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  secret: ${KB_JWT_SECRET}
+
+kb:
+  master-key: ${KB_MASTER_KEY}
+  rag:
+    self-rag-enabled: ${KB_SELF_RAG:true}
+    router-enabled: ${KB_ROUTER_ENABLED:true}
+    router-model: ${KB_ROUTER_MODEL:qwen-flash}
+    router-timeout-ms: ${KB_ROUTER_TIMEOUT_MS:1500}
+    router-always: ${KB_ROUTER_ALWAYS:false}
+    hyde-enabled: ${KB_HYDE_ENABLED:true}
+    vector-enabled: ${KB_VECTOR_ENABLED:true}
+    hyde-model: ${KB_HYDE_MODEL:qwen-flash}
+    hyde-timeout-ms: ${KB_HYDE_TIMEOUT_MS:2000}
+    hyde-min-score: ${KB_HYDE_MIN_SCORE:0.35}
+    planner-model: ${KB_PLANNER_MODEL:qwen-flash}
+    claim-verify-enabled: ${KB_CLAIM_VERIFY:true}
+    claim-model: ${KB_CLAIM_MODEL:qwen-flash}
+    claim-timeout-ms: ${KB_CLAIM_TIMEOUT_MS:3500}
+    # 判官带上问题后判定更严，先只记录 would-drop 日志评估误删率，确认后再置 true
+    claim-drop-enabled: ${KB_CLAIM_DROP:false}
+    quote-first-enabled: ${KB_QUOTE_FIRST:true}
+    quote-model: ${KB_QUOTE_MODEL:qwen-flash}
+    quote-timeout-ms: ${KB_QUOTE_TIMEOUT_MS:4000}
+  allow-user-create: true
+  cors:
+    allowed-origins: ${KB_CORS_ORIGINS:http://localhost:3000,http://localhost:3001,http://localhost:5173,http://localhost:5174}
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://127.0.0.1:9000}
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin}
+  bucket: ${MINIO_BUCKET:kb-documents}
+
+llm:
+  deepseek:
+    # 阿里云百炼 OpenAI 兼容端点（qwen-plus，大学生代金券计费；切回 DeepSeek 时改回 api.deepseek.com + deepseek-chat）
+    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api-key: ${DEEPSEEK_API_KEY:}
+    model: qwen-plus
+  siliconflow:
+    base-url: https://api.siliconflow.cn
+    api-key: ${SILICONFLOW_API_KEY:}
+    embedding-model: BAAI/bge-m3
+    rerank-model: BAAI/bge-reranker-v2-m3
+    vision-model: Qwen/Qwen3-VL-8B-Instruct
+
+ocr:
+  max-pages: 500
+  dpi: 200
+  cache-dir: D:/knowledge-assistant/data/ocr-cache
+
+experiment:
+  dir: D:/knowledge-assistant/eval/experiments
+
+judge:
+  model: Qwen/Qwen2.5-72B-Instruct
+
+lucene:
+  index-dir: ${LUCENE_INDEX_DIR:D:/knowledge-assistant/data/lucene}
+  embedding-dim: 1024
+
+logging:
+  config: classpath:logback-spring.xml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  api-docs:
+    enabled: ${KB_API_DOC_ENABLED:false}
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: ${KB_API_DOC_ENABLED:false}
+    path: /swagger-ui.html
+  packages-to-scan: com.kb.module
+  paths-to-match: /**
+
+knife4j:
+  enable: ${KB_API_DOC_ENABLED:false}
+  setting:
+    language: zh_cn

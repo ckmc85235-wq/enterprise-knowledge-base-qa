@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/knowledge_assistant?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+
+mybatis-plus:
+  configuration:
+    # SQL 日志默认关闭：StdOutImpl 会把查询参数原样打印，用户输入含换行符时可伪造日志行（日志注入）
+    # 需要排查 SQL 时设 KB_SQL_LOG=true 临时开启
+    log-impl: ${KB_SQL_LOG:org.apache.ibatis.logging.nologging.NoLoggingImpl}
+
+logging:
+  level:
+    com.kb: DEBUG
+    org.springframework.web: INFO
+    org.mybatis: ${KB_MYBATIS_LEVEL:INFO}
